@@ -5,7 +5,7 @@ export const API_ROUTES = {
         POST: `${API_BASE}/auth/login`
     },
     ME: {
-        GET: `${API_BASE}/auth/me`
+        GET: `${API_BASE}/auth/admin/me`
     },
     PRODUCT: {
         GET: `${API_BASE}/api/products/getProducts`,

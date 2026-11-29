@@ -25,8 +25,8 @@ app.use(cors(
 app.use(express.json());
 app.use(cookieParser())
 
-app.use("/auth", adminAuthRoutes);
-app.use("/auth", salesmanLoginRoutes);
+app.use("/auth/admin", adminAuthRoutes);
+app.use("/auth/salesmen", salesmanLoginRoutes);
 app.use("/api/salesman", salesmanRoutes);
 app.use("/api/products", productsRoutes);
 app.use("/api/customers", customersRoutes);

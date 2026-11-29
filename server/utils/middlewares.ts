@@ -27,6 +27,8 @@ export const middleware = (...allowedRoles: UserRole[]) => {
             }
 
             const decoded = jwt.verify(token, jwtSecret) as DecodedUser;
+            console.log("Decoded JWT:", decoded);
+            console.log("Allowed roles:", allowedRoles);
 
             if (
                 decoded.role !== "Admin" &&
