@@ -1,4 +1,4 @@
-import { ChevronLeft, Cross, Handbag, Plus, ShoppingBag, X } from "lucide-react"
+import { ChevronLeft, Plus, ShoppingBag, X } from "lucide-react"
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import type { CreatePrimaryOrderProps } from "../../types/types";
