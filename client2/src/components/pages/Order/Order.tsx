@@ -13,7 +13,7 @@ export default function Orders() {
                     className="w-full p-2"
                     onClick={() => { setIsActiveTab("primary") }}
                     style={{
-                        borderBottom: isActiveTab === "primary" ? "2px black solid" : ""
+                        borderBottom: isActiveTab === "primary" ? "2px #795548 solid" : ""
                     }}
                 >
                     Primary Order
@@ -22,7 +22,7 @@ export default function Orders() {
                     className="w-full p-2"
                     onClick={() => { setIsActiveTab("secondary") }}
                     style={{
-                        borderBottom: isActiveTab === "secondary" ? "2px black solid" : ""
+                        borderBottom: isActiveTab === "secondary" ? "2px #795548 solid" : ""
                     }}
                 >
                     Secondary Order

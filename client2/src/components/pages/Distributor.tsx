@@ -5,6 +5,7 @@ import { API_ROUTES } from "../../lib/api";
 import { ChevronRight, SearchX, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import Loader from "../ui/utils/Loading";
 
 
 export const useGetDistributorsQuery = () => {
@@ -51,7 +52,7 @@ export default function Distributor() {
                 />
             </div>
 
-            {isLoading && <p>Loading..</p>}
+            {isLoading && <div className="flex justify-center items-center h-100"> <Loader /></div>}
 
             {isError && <p>Failed to fetch distributors</p>}
 

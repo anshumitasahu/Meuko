@@ -4,6 +4,7 @@ import axios from "axios";
 import type { PrimaryOrderQueryResponse } from "../../../types/types";
 import { API_ROUTES } from "../../../lib/api";
 import { Phone, Store } from "lucide-react";
+import Loader from "../../ui/utils/Loading";
 
 export const useGetPrimaryOrdersForSalesmanQuery = () => {
     return useQuery({
@@ -24,7 +25,7 @@ export default function PrimaryOrders() {
     const primaryOrders = data?.data ?? [];
 
     if (isLoading) {
-        return <p>Loading orders...</p>;
+        return <div className="flex justify-center items-center h-100"> <Loader /></div>
     }
 
     if (isError) {

@@ -14,17 +14,17 @@ const StyledWrapper = styled.div`
     height: 4rem;
     border-radius: 50%;
     box-sizing: border-box;
-    border-top: 8px solid #000;
-    border-left: 8px solid #000;
+    border-top: 8px solid #B49A87;
+    border-left: 8px solid #B49A87;
     border-right: 8px solid transparent;
     animation: loader .7s infinite linear;
-    color: #000000;
   }
 
   @keyframes loader {
     to {
       transform: rotate(360deg);
     }
-  }`;
+  }
+`;
 
 export default Loader;
