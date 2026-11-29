@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 import axios from "axios"
 import type { CustomersQueryResponse } from "../../types/types";
 import { API_ROUTES } from "../../lib/api";
-import { ChevronRight, SearchX, User } from "lucide-react";
+import { ChevronRight, Search, SearchX, User, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Loader from "../ui/utils/Loading";
@@ -41,14 +41,23 @@ export default function Customer() {
     return (
         <div className="p-3 w-full">
             <h1 className="text-md pb-4 font-bold text-[#352206]">Customers</h1>
-            <div className="pb-4 flex justify-between">
+            <div className="flex items-center justify-between w-full px-3 py-2 text-sm border border-[#e4daca] rounded-lg bg-white/70 focus-within:ring-2 focus-within:ring-[#d6c8b3] mb-3">
                 <input
                     type="text"
+                    placeholder="Search distributors"
+                    className="w-full bg-transparent outline-none"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search customers"
-                    className="p-2 px-3 text-sm border border-[#e4daca] rounded-lg outline-0 focus:ring ring-[#d6c8b3] bg-white/70 w-full"
                 />
+                {query.length > 0 ?
+                    <button
+                        onClick={() => setQuery("")}
+                        className="ml-2 shrink-0 text-neutral-400"
+                    >
+                        <X size={16} className="ml-2 shrink-0 text-neutral-400" />
+                    </button> :
+                    <Search size={16} className="ml-2 shrink-0 text-neutral-400" />
+                }
             </div>
 
             {isLoading && <div className="flex justify-center items-center h-100"> <Loader /></div>}
