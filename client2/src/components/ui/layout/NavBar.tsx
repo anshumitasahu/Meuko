@@ -23,21 +23,21 @@ export default function NavBar() {
             {showNavBar &&
                 <div className="flex gap-2 bg-[#eee8df] p-2 justify-between m-2 rounded-lg shadow-lg">
                     <div>
+                        <NavLink to="/distributors">
+                            <button
+                                className={getLinkClass("/distributors")}                            >
+                                <Truck />
+                                Distributors
+                            </button>
+                        </NavLink>
+                    </div>
+                    <div>
                         <NavLink to="/customers">
                             <button
                                 className={getLinkClass("/customers")}
                             >
                                 <UserGroup />
                                 Customers
-                            </button>
-                        </NavLink>
-                    </div>
-                    <div>
-                        <NavLink to="/distributors">
-                            <button
-                                className={getLinkClass("/distributors")}                            >
-                                <Truck />
-                                Distributors
                             </button>
                         </NavLink>
                     </div>

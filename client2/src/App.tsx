@@ -6,6 +6,7 @@ import Login from "./components/authPages/Login"
 import CreatePrimaryOrder from "./components/pages/CreatePrimaryOrder"
 import CreateSecondaryOrder from "./components/pages/CreateSecondaryOrder"
 import Orders from "./components/pages/Order/Order"
+import Auth from "./components/authPages/Auth"
 
 function App() {
 
@@ -16,11 +17,11 @@ function App() {
           <NavBar />
           <Routes>
             <Route path="/" element={<Login />} />
-            <Route path="/customers" element={<Customer />} />
-            <Route path="/distributors" element={<Distributor />} />
-            <Route path="/orders" element={<Orders />} />
-            <Route path="/createPrimaryOrder/:id" element={<CreatePrimaryOrder />} />
-            <Route path="/createSecondaryOrder/:id" element={<CreateSecondaryOrder />} />
+            <Route path="/customers" element={<Auth><Customer /></Auth>} />
+            <Route path="/distributors" element={<Auth><Distributor /></Auth>} />
+            <Route path="/orders" element={<Auth><Orders /></Auth>} />
+            <Route path="/createPrimaryOrder/:id" element={<Auth><CreatePrimaryOrder /></Auth>} />
+            <Route path="/createSecondaryOrder/:id" element={<Auth><CreateSecondaryOrder /></Auth>} />
           </Routes>
         </BrowserRouter>
       </div>
