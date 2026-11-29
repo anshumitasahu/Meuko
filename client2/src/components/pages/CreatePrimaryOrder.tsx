@@ -1,4 +1,4 @@
-import { ChevronLeft, X } from "lucide-react"
+import { ChevronLeft, Cross, Handbag, Plus, ShoppingBag, X } from "lucide-react"
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import type { CreatePrimaryOrderProps } from "../../types/types";
@@ -61,20 +61,32 @@ export default function CreatePrimaryOrder() {
     const { data: productsResponse } = useGetProductsQuery();
     const products = productsResponse?.data ?? [];
 
+    const totalPrice = addedItems.reduce((total, items) => {
+        const product = products.find(product => product.id == items.product);
+
+        return total + (product?.price || 0) * items.quantity
+    }, 0)
+
     return (
-        <div className="flex flex-col items-center mt-4">
-            <div className="flex justify-between items-center w-full">
-                <button onClick={() => navigate(-1)}>
+        <div className="relative flex flex-col items-center mt-6">
+            <div className="flex justify-center items-center w-full">
+                <button
+                    onClick={() => navigate(-1)}
+                    className="absolute left-0 top-0"
+                >
                     <ChevronLeft />
                 </button>
-                <div>
-                    Create Primary Order
+
+                <div className="font-bold text-center">
+                    Primary Order
                 </div>
             </div>
 
-            <div>
+            <div className="p-4">
                 <div>
-                    <p>
+                    <p
+                        className="font-bold text-sm"
+                    >
                         Product
                     </p>
 
@@ -83,7 +95,7 @@ export default function CreatePrimaryOrder() {
                         id="product"
                         value={productId}
                         onChange={(e) => setProductId(e.target.value)}
-                        className="w-50"
+                        className="w-full border border-[#e4daca] p-2 rounded-lg"
                     >
                         <option value="">Select</option>
                         {products.map((product) => (
@@ -96,8 +108,10 @@ export default function CreatePrimaryOrder() {
                         ))}
                     </select>
                 </div>
-                <div>
-                    <p>
+                <div className="mt-3">
+                    <p
+                        className="font-bold text-sm"
+                    >
                         Quantity
                     </p>
                     <input
@@ -108,32 +122,80 @@ export default function CreatePrimaryOrder() {
                         className="p-2 px-3 text-sm border border-[#e4daca] rounded-lg outline-0 focus:ring ring-[#d6c8b3] bg-white/70 w-full"
                     />
                 </div>
-                <div>
-                    {addedItems.map((item, index) => {
-                        const product = products.find(product => product.id === item.product);
-
-                        return (
-                            <div
-                                key={index}
-                            >
-                                {product?.name} ({item.quantity}): Rs{(product?.price || 0) * item.quantity}
-
-                                <button
-                                    onClick={() => {
-                                        setAddedItems(prev =>
-                                            prev.filter((_, items) => items !== index)
-                                        )
-                                    }}
-                                >
-                                    <X size={16} />
-                                </button>
+                <div className="mt-3 border border-neutral-300 p-3 rounded-lg min-h-40">
+                    <div
+                        className="flex justify-between border-b border-neutral-300 pb-1"
+                    >
+                        <div
+                            className="font-bold text-sm"
+                        >
+                            Added Items
+                        </div>
+                        <div
+                            className="text-[#352206] font-bold"
+                        >
+                            Total: ₹{totalPrice}
+                        </div>
+                    </div>
+                    {addedItems.length === 0 ? (
+                        <div className="flex flex-col justify-center items-center text-neutral-500 pt-4">
+                            <ShoppingBag size={50} strokeWidth={0.5} />
+                            <div className="text-sm mt-1">
+                                No items added yet
                             </div>
-                        )
-                    })}
+                        </div>
+                    ) : (
+                        addedItems.map((item, index) => {
+                            const product = products.find(product => product.id === item.product);
+
+                            return (
+                                <div
+                                    key={index}
+                                    className="flex justify-between items-center pt-1"
+                                >
+
+                                    <div>
+                                        <div>
+                                            {product?.name}
+                                        </div>
+                                        <div className="text-neutral-500 text-xs">
+                                            ₹{product?.price} x {item.quantity}
+                                        </div>
+                                    </div>
+                                    <div
+                                        className="flex gap-2 justify-between items-center"
+                                    >
+                                        <div
+                                            className="font-semibold"
+                                        >
+                                            ₹{(product?.price || 0) * item.quantity}
+                                        </div>
+                                        <button
+                                            onClick={() => {
+                                                setAddedItems(prev =>
+                                                    prev.filter((_, items) => items !== index)
+                                                )
+                                            }}
+                                        >
+                                            <X size={16} />
+                                        </button>
+                                    </div>
+                                </div>
+
+                            )
+                        })
+                    )}
                 </div>
-                <div>
+                <div
+                    className="text-[#58401c] border border-[#58401c] w-full mt-3 py-1.5 rounded-lg font-semibold flex items-center justify-center gap-2"
+                >
+                    <Plus size={16} />
                     <button
                         onClick={() => {
+                            if (!productId) {
+                                alert("Choose a product")
+                                return
+                            }
                             setAddedItems(prev => [
                                 ...prev,
                                 {
@@ -148,11 +210,13 @@ export default function CreatePrimaryOrder() {
                         Add More Items
                     </button>
                 </div>
-                <div>
+                <div className="mt-5">
                     <button
                         onClick={handleCreatePrimaryOrders}
+                        disabled={createPrimaryOrders.isPending}
+                        className="bg-[#58401c] text-white font-bold py-1.5 w-full rounded-lg"
                     >
-                        Create
+                        {createPrimaryOrders.isPending ? <div>Creating.. </div> : <div>Create Order</div>}
                     </button>
                 </div>
             </div>
