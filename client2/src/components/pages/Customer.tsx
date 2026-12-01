@@ -12,7 +12,9 @@ export const useGetCustomersQuery = () => {
     return useQuery({
         queryKey: ["get-customers"],
         queryFn: async () => {
-            const res = await axios.get<CustomersQueryResponse>(API_ROUTES.CUSTOMER.GET);
+            const res = await axios.get<CustomersQueryResponse>(API_ROUTES.CUSTOMER.GET, {
+                withCredentials: true
+            });
             return res.data
         }
     })

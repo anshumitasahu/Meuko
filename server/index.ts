@@ -17,7 +17,7 @@ const PORT = 3000;
 
 app.use(cors(
     {
-        origin: ["http://localhost:5173", "http://localhost:5174", "https://hoppscotch.io/"],
+        origin: ["http://localhost:5173", "http://localhost:5174", "https://hoppscotch.io"],
         credentials: true
     }
 ));

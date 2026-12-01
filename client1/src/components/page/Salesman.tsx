@@ -13,7 +13,9 @@ export const useGetSalesmenQuery = () => {
     return useQuery({
         queryKey: ["get-salesmen"],
         queryFn: async () => {
-            const res = await axios.get<SalesmenQueryRespone>(API_ROUTES.SALESMAN.GET);
+            const res = await axios.get<SalesmenQueryRespone>(API_ROUTES.SALESMAN.GET, {
+                withCredentials: true
+            });
             return res.data
         }
     })

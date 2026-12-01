@@ -83,6 +83,8 @@ export const getPrimaryOrders = async (req: Request, res: Response) => {
 
 export const getPrimaryOrdersForSalesman = async (req: Request, res: Response) => {
     try {
+        console.log("Logged in user:", req.user);
+        console.log("Salesman ID:", req.user?.id);
         const ordersForSalesman = await prisma.primaryOrder.findMany({
             where: {
                 salesmanId: req.user?.id

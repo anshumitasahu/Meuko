@@ -6,6 +6,6 @@ const router = express.Router();
 
 router.get("/get", getPrimaryOrders);
 router.post("/create/:id", middleware("Salesman"), CreatePrimaryOrderController);
-router.get("/getMyOrders", getPrimaryOrdersForSalesman);
+router.get("/getMyOrders", middleware("Salesman"), getPrimaryOrdersForSalesman);
 
 export default router;

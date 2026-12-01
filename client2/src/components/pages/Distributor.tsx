@@ -12,7 +12,9 @@ export const useGetDistributorsQuery = () => {
     return useQuery({
         queryKey: ["get-distributors"],
         queryFn: async () => {
-            const res = await axios.get<DistributorQueryResponse>(API_ROUTES.DISTRIBUTORS.GET);
+            const res = await axios.get<DistributorQueryResponse>(API_ROUTES.DISTRIBUTORS.GET, {
+                withCredentials: true
+            });
             return res.data
         }
     })

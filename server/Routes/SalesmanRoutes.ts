@@ -5,6 +5,6 @@ import { middleware } from "../utils/middlewares";
 const router = express.Router();
 
 router.post("/create", middleware("Admin"), CreateSalesman);
-router.get("/get", GetSalesman);
+router.get("/get", middleware("Admin"), GetSalesman);
 
 export default router;

@@ -11,7 +11,9 @@ export const useGetPrimaryOrdersForSalesmanQuery = () => {
         queryKey: ["get-primaryOrdersForSalesman"],
         queryFn: async () => {
             const res = await axios.get<PrimaryOrderQueryResponse>(
-                API_ROUTES.PRIMARYORDER.GET
+                API_ROUTES.PRIMARYORDER.GET, {
+                withCredentials: true
+            }
             );
             return res.data;
         },
