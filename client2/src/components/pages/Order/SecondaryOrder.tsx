@@ -9,7 +9,9 @@ export const useGetSecondaryOrdersForSalesman = () => {
     return useQuery({
         queryKey: ["get-secondaryOrderesForSalesman"],
         queryFn: async () => {
-            const res = await axios.get<SecondaryOrderQueryResponse>(API_ROUTES.SECONDARYORDER.GET);
+            const res = await axios.get<SecondaryOrderQueryResponse>(API_ROUTES.SECONDARYORDER.GET, {
+                withCredentials: true
+            });
             return res.data;
         }
     })

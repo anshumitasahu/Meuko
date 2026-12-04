@@ -7,38 +7,46 @@ export const columns: ColumnDef<PrimaryOrder>[] = [
         header: "ID"
     },
     {
-        accessorKey: "distributorId",
-        header: "Distributor's ID"
+        accessorKey: "distributor",
+        header: "Distributor",
+        cell: ({ row }) => {
+            const distributorName = row.original.distributor.name
+            // const distributorPhone = row.original.distributor.phone
+            // const distributorEmail = row.original.distributor.email
+
+            return <div>{distributorName}</div>
+        }
     },
     {
         accessorKey: "items",
         header: "Order Items",
         cell: ({ row }) => {
             const items = row.original.orderItems || [];
-            const maxLength = 50;
 
-            const fullText = items.map((item) => `${item.product.name} (x${item.quantity})`).join(', ');
+            const fullText = items.map((item) => (
+                <li className="list-none">
+                    {item.product.name} (x{item.quantity})
+                </li>
+            ));
 
-            const displayText =
-                fullText.length > maxLength
-                    ? `${fullText.slice(0, maxLength)}...`
-                    : fullText;
-
-            return <span title={fullText}>{displayText}</span>;
+            return <span>{fullText}</span>;
         },
     },
     {
+        accessorKey: "totalPrice",
+        header: "Total Price",
+        cell: ({ row }) => {
+            const items = row.original.orderItems
+            const price = items.reduce((total, item) =>
+                total + item.product.price * item.quantity, 0
+            )
+
+            return <span>₹{price}</span>
+        }
+    },
+    {
         accessorKey: "createdAt",
-        header: "Created At",
+        header: "created At",
         cell: ({ getValue }) => new Date(getValue<string>()).toLocaleDateString()
-    },
-    {
-        accessorKey: "updatedAt",
-        header: "Updated At",
-        cell: ({ getValue }) => new Date(getValue<string>()).toLocaleDateString()
-    },
-    {
-        accessorKey: "isActive",
-        header: "Is Active"
     }
 ]

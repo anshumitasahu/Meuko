@@ -7,38 +7,46 @@ export const columns: ColumnDef<SecondaryOrder>[] = [
         header: "ID"
     },
     {
-        accessorKey: "customerId",
-        header: "Customer's ID"
+        accessorKey: "customer",
+        header: "Customer",
+        cell: ({ row }) => {
+            const customerName = row.original.customer.name
+            // const distributorPhone = row.original.distributor.phone
+            // const distributorEmail = row.original.distributor.email
+
+            return <div>{customerName}</div>
+        }
     },
     {
-        accessorKey: "orderItems",
+        accessorKey: "items",
         header: "Order Items",
         cell: ({ row }) => {
             const items = row.original.orderItems || [];
-            const maxLength = 50;
 
-            const fullText = items.map((item) => `${item.product.name} (x${item.quantity})`).join(', ');
+            const fullText = items.map((item) => (
+                <li className="list-none">
+                    {item.product.name} (x{item.quantity})
+                </li>
+            ));
 
-            const displayText =
-                fullText.length > maxLength
-                    ? `${fullText.slice(0, maxLength)}...`
-                    : fullText;
-
-            return <span title={fullText}>{displayText}</span>;
+            return <span>{fullText}</span>;
         },
+    },
+    {
+        accessorKey: "totalPrice",
+        header: "Total Price",
+        cell: ({ row }) => {
+            const items = row.original.orderItems
+            const price = items.reduce((total, item) =>
+                total + item.product.price * item.quantity, 0
+            )
+
+            return <span>₹{price}</span>
+        }
     },
     {
         accessorKey: "createdAt",
         header: "Created At",
         cell: ({ getValue }) => new Date(getValue<string>()).toLocaleDateString()
-    },
-    {
-        accessorKey: "updatedAt",
-        header: "Updated At",
-        cell: ({ getValue }) => new Date(getValue<string>()).toLocaleDateString()
-    },
-    {
-        accessorKey: "isActive",
-        header: "Is Active"
     }
 ]
