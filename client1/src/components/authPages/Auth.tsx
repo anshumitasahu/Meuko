@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import type { ReactNode } from "react";
 import axios from "axios";
 import { API_ROUTES } from "../../lib/api";
@@ -10,7 +10,7 @@ export default function Auth({
     children: ReactNode;
 }) {
 
-    const { isLoading, isError, data } = useQuery({
+    const { isLoading, isError, isSuccess, data } = useQuery({
         queryKey: ["me"],
 
         queryFn: async () => {
@@ -18,7 +18,8 @@ export default function Auth({
                 withCredentials: true,
             });
 
-            return res.data;
+            return res.data
+
         },
 
         retry: false,
@@ -28,9 +29,27 @@ export default function Auth({
         return <div>Loading..</div>;
     }
 
-    if (isError || !data?.success) {
-        return <Navigate to="/" replace />;
+    const isAUthenticated = isSuccess && data?.success;
+    const location = useLocation();
+
+    if (!isAUthenticated) {
+        if (location.pathname !== "/auth") {
+            return <Navigate to="/auth" replace />;
+        }
+        return <>{children}</>;
     }
+
+
+    const ALLOWED_PATHS = ["/customers", "/products", "/salesman", "/distributors", "/orders", "/dashboard"];
+
+
+    if (!ALLOWED_PATHS.includes(location.pathname)) {
+        return <Navigate to="/dashboard" replace />
+    }
+
+    // if (isError || !data.success) {
+    //     return <Navigate to="/auth" replace />;
+    // }
 
     return <>{children}</>;
 }

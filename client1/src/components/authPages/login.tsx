@@ -40,7 +40,7 @@ export default function Login() {
     }, [loginAdmin.isSuccess])
 
     return (
-        <div className="w-screen bg-[url('/LoginPage.png')] bg-cover bg-center bg-no-repeat">
+        <div className="w-screen h-screen bg-[url('/LoginPage.png')] bg-cover bg-center bg-no-repeat">
             <div className="bg-white w-[50%] h-full p-10">
                 <div className="p-2">
                     <div className="text-5xl">Welcome Back</div>

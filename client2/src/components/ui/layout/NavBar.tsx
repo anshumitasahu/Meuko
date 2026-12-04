@@ -4,7 +4,7 @@ import { NavLink, useLocation } from "react-router-dom";
 export default function NavBar() {
 
     const location = useLocation();
-    const hideNavBarPaths = ['/', '/createPrimaryOrder/', '/createSecondaryOrder/'];
+    const hideNavBarPaths = ['/auth', '/createPrimaryOrder/', '/createSecondaryOrder/'];
 
     const showNavBar = !hideNavBarPaths.some((path) =>
         path === '/'

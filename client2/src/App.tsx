@@ -15,14 +15,16 @@ function App() {
       <div>
         <BrowserRouter>
           <NavBar />
-          <Routes>
-            <Route path="/" element={<Login />} />
-            <Route path="/customers" element={<Auth><Customer /></Auth>} />
-            <Route path="/distributors" element={<Auth><Distributor /></Auth>} />
-            <Route path="/orders" element={<Auth><Orders /></Auth>} />
-            <Route path="/createPrimaryOrder/:id" element={<Auth><CreatePrimaryOrder /></Auth>} />
-            <Route path="/createSecondaryOrder/:id" element={<Auth><CreateSecondaryOrder /></Auth>} />
-          </Routes>
+          <Auth>
+            <Routes>
+              <Route path="/auth" element={<Login />} />
+              <Route path="/customers" element={<Customer />} />
+              <Route path="/distributors" element={<Distributor />} />
+              <Route path="/orders" element={<Orders />} />
+              <Route path="/createPrimaryOrder/:id" element={<CreatePrimaryOrder />} />
+              <Route path="/createSecondaryOrder/:id" element={<CreateSecondaryOrder />} />
+            </Routes>
+          </Auth>
         </BrowserRouter>
       </div>
     </>

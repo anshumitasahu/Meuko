@@ -15,15 +15,17 @@ function App() {
       <BrowserRouter>
         <NavBar />
         <div className="overflow-scroll w-screen">
-          <Routes>
-            <Route path="/" element={<Login />} />
-            <Route path="/dashboard" element={<Auth><Dashboard /></Auth>} />
-            <Route path="/customers" element={<Auth><Customer /></Auth>} />
-            <Route path="/salesman" element={<Auth><Salesman /></Auth>} />
-            <Route path="/products" element={<Auth><Products /></Auth>} />
-            <Route path="/distributors" element={<Auth><Distributors /></Auth>} />
-            <Route path="/orders" element={<Auth><Orders /></Auth>} />
-          </Routes>
+          <Auth>
+            <Routes>
+              <Route path="/auth" element={<Login />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/customers" element={<Customer />} />
+              <Route path="/salesman" element={<Salesman />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/distributors" element={<Distributors />} />
+              <Route path="/orders" element={<Orders />} />
+            </Routes>
+          </Auth>
         </div>
       </BrowserRouter>
     </div>

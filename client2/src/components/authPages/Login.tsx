@@ -1,15 +1,35 @@
 import { useEffect, useState } from "react";
-import { useLoginSalesman } from "../../lib/loginApi";
 import { useNavigate } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query"
+import type { SalesmanLogin } from "../../types/types"
+import axios from "axios"
+import { API_ROUTES } from "../../lib/api";
+
+
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const loginSalesMan = useLoginSalesman({ setEmail, setPassword })
+
+    const loginSalesman = useMutation({
+            mutationFn: async (data: SalesmanLogin) => {
+                const res = await axios.post<Response>(API_ROUTES.USESALESMANLOGIN.POST, data, {
+                    withCredentials: true
+                });
+
+                return res.data;
+            },
+            onSuccess: () => {
+                alert("Login Successfull");
+                setEmail("");
+                setPassword("");
+            }
+        })
+
 
     const handleLoginSalesman = () => {
-        loginSalesMan.mutate({
+        loginSalesman.mutate({
             email,
             password
         })
@@ -18,13 +38,13 @@ export default function Login() {
     const navigate = useNavigate()
 
     useEffect(() => {
-        if (loginSalesMan.isSuccess) {
+        if (loginSalesman.isSuccess) {
             navigate("/customers")
         }
-    }, [loginSalesMan.isSuccess])
+    }, [loginSalesman.isSuccess])
 
     return (
-        <div>
+        <div className="w-screen h-screen">
             <input
                 type="text"
                 value={email}

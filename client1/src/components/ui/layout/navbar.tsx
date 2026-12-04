@@ -6,7 +6,7 @@ export default function NavBar() {
     const [isActive, setIsActive] = useState("Dashboard");
 
     const location = useLocation();
-    const hideNavBarPaths = '/';
+    const hideNavBarPaths = '/auth';
     const showNavBar = !hideNavBarPaths.includes(location.pathname)
 
     return (
