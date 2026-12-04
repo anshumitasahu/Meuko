@@ -14,15 +14,17 @@ function App() {
     <div className="flex h-screen w-screen bg-[#f2efeb]">
       <BrowserRouter>
         <NavBar />
-        <Routes>
-          <Route path="/" element={<Login />} />
-          <Route path="/dashboard" element={<Auth><Dashboard /></Auth>} />
-          <Route path="/customers" element={<Auth><Customer /></Auth>} />
-          <Route path="/salesman" element={<Auth><Salesman /></Auth>} />
-          <Route path="/products" element={<Auth><Products /></Auth>} />
-          <Route path="/distributors" element={<Auth><Distributors /></Auth>} />
-          <Route path="/orders" element={<Auth><Orders /></Auth>} />
-        </Routes>
+        <div className="overflow-scroll w-screen">
+          <Routes>
+            <Route path="/" element={<Login />} />
+            <Route path="/dashboard" element={<Auth><Dashboard /></Auth>} />
+            <Route path="/customers" element={<Auth><Customer /></Auth>} />
+            <Route path="/salesman" element={<Auth><Salesman /></Auth>} />
+            <Route path="/products" element={<Auth><Products /></Auth>} />
+            <Route path="/distributors" element={<Auth><Distributors /></Auth>} />
+            <Route path="/orders" element={<Auth><Orders /></Auth>} />
+          </Routes>
+        </div>
       </BrowserRouter>
     </div>
   )

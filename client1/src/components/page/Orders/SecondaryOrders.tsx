@@ -40,8 +40,8 @@ export default function SecondaryOrder() {
     })
     return (
         <div className="py-4 w-full">
-            <h1 className="text-md pb-4 font-bold text-[#352206]">Secondary Orders</h1>
-            <div className="pb-4 flex justify-between">
+            {/* <h1 className="text-md pb-4 font-bold text-[#352206]">Secondary Orders</h1> */}
+            <div className="py-4 flex justify-between">
                 <input
                     type="text"
                     value={globalFilter}

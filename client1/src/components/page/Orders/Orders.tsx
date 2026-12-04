@@ -10,14 +10,22 @@ export default function Orders() {
         <div className="p-8 w-full">
             <div className="flex gap-2">
                 <button
-                    className="border rounded-md p-2"
+                    className="rounded-md p-2 font-bold"
                     onClick={() => { setIsActiveTab("primary") }}
+                    style={{
+                        backgroundColor: isActiveTab == "primary" ? "#3f2a0c" : "#E6DED2",
+                        color: isActiveTab == "primary" ? "#fff" : "#000"
+                    }}
                 >
                     Primary Order
                 </button>
                 <button
-                    className="border rounded-md p-2"
+                    className="font-bold rounded-md p-2"
                     onClick={() => { setIsActiveTab("secondary") }}
+                    style={{
+                        backgroundColor: isActiveTab == "secondary" ? "#3f2a0c" : "#E6DED2",
+                        color: isActiveTab == "secondary" ? "#fff" : "#000"
+                    }}
                 >
                     Secondary Order
                 </button>
